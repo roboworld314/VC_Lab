@@ -1,0 +1,18 @@
+---
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['hero-copy', compact && 'hero-copy-group']}>
+  <h1><span class="nowrap">COLL/CSCI 100</span> <em><span class="nowrap">Physical Intelligence:</span><br />Robots</em></h1>
+  <div class="hero-description">
+    <p class="hero-lede"><em>How do intelligent robots perceive the world, know where they are, and decide what to do next?</em></p>
+    <p class="hero-lede">In this hands-on course, students work with 5G-connected robotic vehicles on a reconfigurable roadway with programmable smart traffic lights in the Vehicle Computing&nbsp;Lab.</p>
+  </div>
+  {!compact && (
+    <div class="hero-actions">
+      <a class="button primary" href="#course-milestones">Explore more <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></a>
+      <a class="button secondary" href="#robots-for-education">See our robots</a>
+    </div>
+  )}
+</div>

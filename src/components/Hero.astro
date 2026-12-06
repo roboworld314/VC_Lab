@@ -1,29 +1,54 @@
-<section class="hero" id="top">
-  <div class="hero-copy">
-    <h1><span class="nowrap">COLL/CSCI 100</span> <em><span class="nowrap">Physical Intelligence:</span><br />Robots</em></h1>
-    <p class="hero-lede"><em>How do intelligent robots perceive the world, know where they are, and decide what to do next?</em></p>
-    <p class="hero-lede">In this hands-on course, students work with 5G-connected robotic vehicles on a reconfigurable roadway with programmable smart traffic lights in the Vehicle Computing&nbsp;Lab.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#experiments">Explore more <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"></path></svg></a>
-      <a class="button secondary" href="#platforms">See our robots</a>
-    </div>
-  </div>
+---
+import HeroCopy from './HeroCopy.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
 
-  <div class="hero-visual" aria-label="Vehicle Computing Lab test vehicle">
-    <div class="visual-grid" aria-hidden="true"></div>
-    <img
-      src={`${import.meta.env.BASE_URL}/images/hands-on-activity.jpg`}
-      alt="Students during a hands-on activity in the Vehicle Computing Lab"
-      width="1600"
-      height="900"
-      loading="eager"
-    />
-    <div class="live-chip"><i></i> Experiential Learning</div>
-    <div class="visual-note">
-      <strong>Perception <b>/</b> Planning <b>/</b> Control</strong>
+<section class="hero" id="top" data-hero-layout="split">
+  <div class="hero-slideshow" data-hero-slideshow data-active-slide="0" role="region" aria-roledescription="carousel" aria-label="Life in the Vehicle Computing Lab">
+    <div class="hero-slide hero-slide-activity" data-hero-slide role="group" aria-roledescription="slide" aria-label="Photo 1 of 2" aria-hidden="false">
+      <HeroCopy />
+      <div class="hero-visual">
+      <img
+        src={`${base}/images/hands-on-activity.jpg`}
+        alt="Students during a hands-on activity in the Vehicle Computing Lab"
+        width="2000"
+        height="1500"
+        loading="eager"
+        fetchpriority="high"
+      />
+        <div class="live-chip"><i></i> Experiential Learning</div>
+        <div class="visual-note"><strong>Perception <b>/</b> Planning <b>/</b> Control</strong></div>
+      </div>
+    </div>
+    <div class="hero-slide hero-slide-full" data-hero-slide role="group" aria-roledescription="slide" aria-label="Photo 2 of 2" aria-hidden="true" inert>
+      <HeroCopy compact />
+      <div class="hero-visual">
+      <img
+        src={`${base}/images/all-end.png`}
+        alt="The full class and instructor together with their robots in the Vehicle Computing Lab"
+        width="2048"
+        height="1536"
+        loading="eager"
+        decoding="async"
+      />
+      </div>
+    </div>
+    <div class="hero-photo-controls" data-hero-controls hidden>
+      <button type="button" data-hero-select="0" aria-label="Show hands-on lab photo" aria-pressed="true"><span></span></button>
+      <button type="button" data-hero-select="1" aria-label="Show full class photo" aria-pressed="false"><span></span></button>
+      <button type="button" data-hero-pause data-paused="false" aria-label="Pause photo slideshow">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path data-pause-icon d="M7 5v10M13 5v10" /><path data-play-icon d="m7 4 9 6-9 6Z" /></svg>
+      </button>
     </div>
   </div>
 </section>
+
+<script>
+  import { initializeHeroSlideshow } from '../scripts/heroSlideshow';
+
+  initializeHeroSlideshow();
+  document.addEventListener('astro:page-load', initializeHeroSlideshow);
+</script>
 
 <section class="learning-cycle" aria-labelledby="learning-cycle-title" style={`--card-pattern: url(${import.meta.env.BASE_URL}/images/wm-pattern-green.png)`}>
   <h2 id="learning-cycle-title">Learning Cycle:</h2>
