@@ -126,10 +126,13 @@ h1 em { display: block; margin-top: 8px; color: var(--wm-gold); font-family: var
 .hero-slide { position: relative; grid-area: 1 / 1; display: grid; min-width: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 450ms ease, visibility 450ms; overflow: hidden; }
 .hero-slide[aria-hidden="false"] { opacity: 1; visibility: visible; pointer-events: auto; z-index: 1; }
 .hero-slide-activity { grid-template-columns: var(--hero-sidebar) minmax(0, 1fr); }
-.hero-slide-activity .hero-copy { justify-content: flex-start; background: linear-gradient(90deg, #00221a 0%, #004a36 100%); }
-.hero-slide-activity .hero-description { display: contents; }
-.hero-slide-activity .hero-lede { margin: auto 0 0; }
-.hero-slide-activity .hero-lede + .hero-lede { margin-top: 12px; }
+.hero-slide-activity .hero-copy { justify-content: center; background: linear-gradient(90deg, #00221a 0%, #004a36 100%); }
+.hero-slide-activity .hero-copy h1 { margin-bottom: 28px; }
+.hero-slide-activity .hero-description { display: block; }
+.hero-slide-activity .hero-lede { margin: 0; }
+.hero-slide-activity .hero-lede + .hero-lede { margin-top: 16px; }
+.hero-slide-activity .hero-actions { margin-top: 24px; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }
+.hero-slide-activity .hero-actions .button { min-width: min(160px, 100%); justify-content: center; }
 .hero-slide-full { grid-template-rows: minmax(min-content, 1fr) auto; }
 .hero-visual { position: relative; min-width: 0; min-height: 0; isolation: isolate; overflow: hidden; background: var(--wm-green-dark); }
 .hero-visual img { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
@@ -165,7 +168,10 @@ h1 em { display: block; margin-top: 8px; color: var(--wm-gold); font-family: var
 @media (min-width: 901px) and (max-width: 1100px) {
   .hero-copy-group { padding-block: 6px; }
   .hero-slide-activity .hero-copy { padding: 28px 20px 32px 28px; }
+  .hero-slide-activity .hero-copy h1 { margin-bottom: 22px; }
   .hero-slide-activity .hero-lede { font-size: .875rem; line-height: 1.5; }
+  .hero-slide-activity .hero-lede + .hero-lede { margin-top: 12px; }
+  .hero-slide-activity .hero-actions { margin-top: 20px; }
 }
 
 .section-shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
