@@ -1,0 +1,415 @@
+---
+import PhotoCarousel from './PhotoCarousel.astro';
+import StudentVideoDemo from './StudentVideoDemo.astro';
+import { handsOnWindows, testingWindows } from '../data/milestoneFiveGallery';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const photoGroups = [
+  { kind: 'hands-on', label: 'Autonomous driving activities in the lab', windows: handsOnWindows },
+  { kind: 'presentations', label: 'Wrapping Up the Semester', windows: testingWindows },
+];
+---
+
+<section class="milestone-five section-shell" id="milestone-5" aria-labelledby="milestone-five-title">
+  <div class="milestone-five-marker" aria-hidden="true">
+    <span>Milestone 05</span>
+  </div>
+
+  <header class="milestone-five-heading">
+    <p class="section-kicker">Milestone 05</p>
+    <h2 id="milestone-five-title">Bringing Robot Intelligence to Life</h2>
+  </header>
+
+  <div class="milestone-five-description">
+    <p>
+      In the final milestone, students bring together what they have learned
+      throughout the semester to program their own robotic vehicles to drive
+      autonomously through the indoor road network of our Vehicle Computing Lab.
+      Combining lane detection, YOLO-based object detection, and motion control,
+      students use AI-assisted programming to develop and refine their robots'
+      driving capabilities. With the freedom to design their own driving scenarios,
+      students get creative in arranging obstacles, introducing unexpected
+      situations, and challenging their robots to navigate changing environments.
+      By observing live camera feeds, experimenting with different conditions, and
+      refining their code, students discover how their own ideas can shape the way
+      robots perceive, make decisions, and act in the physical world.
+    </p>
+  </div>
+
+  <div class="milestone-five-photos">
+    {photoGroups.map((group) => (
+      <div class:list={['photo-group', `photo-group-${group.kind}`]} role="group" aria-label={group.label}>
+        {group.kind === 'presentations' && (
+          <div class="presentations-intro">
+            <div class="presentations-heading">
+              <h3>Wrapping Up the Semester</h3>
+              <p><em>Celebrating a semester of learning together.</em></p>
+            </div>
+            <ul class="semester-highlights">
+              <li>A little holiday cheer in the lab</li>
+              <li>Sharing holiday gifts</li>
+              <li>End-of-semester celebration</li>
+              <li>Celebrating together in the lab</li>
+            </ul>
+          </div>
+        )}
+        {group.windows.map((window, index) => (
+          <figure id={window.id} class:list={['activity-photo', { 'activity-photo-lead': group.kind === 'hands-on' && index === 0 }]}>
+            <div class="activity-photo-media">
+              <PhotoCarousel id={window.id} label={window.caption} photos={window.photos} counterId={`${window.id}-counter`} />
+            </div>
+            <figcaption>
+              <span>{window.caption}</span>
+              {window.photos.length > 1 && (
+                <span class="activity-photo-counter" id={`${window.id}-counter`} data-photo-counter aria-hidden="true">1 / {window.photos.length}</span>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <div class="milestone-five-demos">
+    <StudentVideoDemo
+      id="m5-video-01"
+      number={1}
+      title="Following Lanes and Responding to Obstacles"
+      src={`${base}/images/milestone-5/FinalDemo1.mp4`}
+      playbackRate={1.3}
+    >
+      <p>
+        In this student-designed driving scenario, the robot
+        <strong>autonomously follows lane markings</strong> while detecting
+        surrounding objects.
+      </p>
+      <p>
+        It navigates between <strong>two water bottles</strong> without stopping
+        unnecessarily and <strong class="demo-emphasis-safety">automatically stops</strong>
+        when a student's foot blocks its path.
+      </p>
+      <p>
+        The team also experiments with <strong>different-colored road surfaces</strong>
+        and <strong>obstacles of varying thicknesses</strong> to investigate how
+        changes in the physical environment affect lane detection, object
+        recognition, and driving behavior.
+      </p>
+    </StudentVideoDemo>
+
+    <StudentVideoDemo
+      id="m5-video-02"
+      number={2}
+      title="Navigating Intersections and Unexpected Obstacles"
+      src={`${base}/images/milestone-5/FinalDemo2.mp4`}
+      playbackRate={1.3}
+    >
+      <p>
+        The team challenges its robot to <strong>navigate an intersection</strong>
+        with lane markings of varying curvatures and directions.
+      </p>
+      <p>
+        As the robot follows these paths autonomously, students introduce
+        <strong>unexpected obstacles of different sizes</strong>, ranging from a
+        ball to a pen, to test its ability to respond to sudden changes.
+      </p>
+      <p>
+        The robot successfully follows <strong>curved lanes</strong>,
+        <strong class="demo-emphasis-safety">stops when an obstacle appears</strong>
+        in its path, and <strong>resumes driving</strong> once the road is clear.
+        Through their creative testing scenarios, students explore how perception
+        and motion control work together in a changing environment.
+      </p>
+    </StudentVideoDemo>
+  </div>
+</section>
+
+<style>
+  .milestone-five {
+    position: relative;
+    border-left: 3px solid #d4d4d4;
+    padding: clamp(0.5rem, 1vw, 1rem) 0 clamp(2.5rem, 4vw, 3.5rem) clamp(3.5rem, 6vw, 7rem);
+    scroll-margin-top: 2rem;
+  }
+
+  .milestone-five-marker {
+    position: absolute;
+    top: calc(clamp(0.5rem, 1vw, 1rem) + 0.7rem);
+    left: -1.5px;
+    width: clamp(0.9rem, 1.2vw, 1.15rem);
+    aspect-ratio: 1;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: #bfc2c5;
+    box-shadow: 0 0 0 1px #d4d4d4;
+    transform: translate(-50%, -50%);
+  }
+
+  .milestone-five-marker span {
+    position: absolute;
+    top: 50%;
+    right: clamp(1.25rem, 2vw, 2rem);
+    color: var(--muted);
+    font-size: clamp(0.8rem, 1vw, 1rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transform: translateY(-50%);
+  }
+
+  .milestone-five-heading .section-kicker {
+    margin: 0 0 14px;
+    font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+  }
+
+  .milestone-five-heading h2 {
+    margin: 0 0 18px;
+    color: var(--wm-green-dark);
+    font-size: clamp(1.85rem, 2.7vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  .milestone-five-description {
+    font-size: clamp(1rem, 1.15vw, 1.25rem);
+    line-height: 1.7;
+  }
+
+  .milestone-five-description p {
+    margin: 0;
+  }
+
+  .milestone-five-description p + p {
+    margin-top: 0.9em;
+  }
+
+  .milestone-five-description strong {
+    color: var(--wm-green-dark);
+  }
+
+  .milestone-five-photos {
+    margin-top: 28px;
+  }
+
+  .milestone-five-demos {
+    display: grid;
+    gap: 28px;
+    margin-top: clamp(24px, 3vw, 36px);
+    padding-top: clamp(20px, 2.5vw, 28px);
+    border-top: 1px solid var(--line);
+  }
+
+  .milestone-five-demos :global(.student-demo ~ .student-demo) {
+    padding-top: clamp(20px, 2.5vw, 28px);
+    border-top: 1px solid var(--line);
+  }
+
+  .photo-group {
+    --gallery-column-gap: 20px;
+    --gallery-row-gap: 24px;
+    --gallery-caption-size: 0.875rem;
+    --gallery-caption-height: calc(var(--gallery-caption-size) * 1.4 + 8px);
+
+    display: grid;
+    /* Balance a 13:10 lead against two 4:3 rows, including captions and spacing. */
+    grid-template-columns:
+      calc((100% - 2 * var(--gallery-column-gap)) * 39 / 79 + (var(--gallery-caption-height) + var(--gallery-row-gap)) * 52 / 79)
+      repeat(2, minmax(0, 1fr));
+    gap: var(--gallery-row-gap) var(--gallery-column-gap);
+  }
+
+  .activity-photo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .activity-photo-lead {
+    grid-row: span 2;
+    align-self: start;
+  }
+
+  .activity-photo-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: #e2e7de;
+    border-radius: 4px;
+  }
+
+  .activity-photo-lead .activity-photo-media {
+    flex: none;
+    aspect-ratio: 13 / 10;
+    background: transparent;
+  }
+
+  .activity-photo:nth-child(3) .activity-photo-media,
+  .activity-photo:nth-child(4) .activity-photo-media {
+    background: #e8e5d9;
+  }
+
+  .activity-photo figcaption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: baseline;
+    padding-top: 8px;
+    color: var(--muted);
+    font-size: var(--gallery-caption-size);
+    line-height: 1.4;
+  }
+
+  .activity-photo-counter {
+    color: #666861;
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .activity-photo-lead figcaption {
+    color: var(--wm-green-dark);
+    font-weight: 600;
+  }
+
+  .photo-group-presentations {
+    grid-template-columns: minmax(0, .95fr) repeat(2, minmax(0, 1fr));
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    align-items: center;
+  }
+
+  .presentations-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .presentations-heading {
+    display: grid;
+    gap: 5px;
+  }
+
+  .presentations-intro h3 {
+    margin: 0;
+    color: var(--wm-green-dark);
+    font-size: clamp(1.25rem, 1.6vw, 1.4rem);
+    line-height: 1.15;
+  }
+
+  .presentations-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .photo-group-presentations .activity-photo-media {
+    aspect-ratio: 3 / 2;
+    max-height: 200px;
+    background: #e7e6df;
+  }
+
+  .photo-group-presentations .activity-photo figcaption {
+    column-gap: 6px;
+    font-size: 0.8125rem;
+  }
+
+  .semester-highlights {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  .semester-highlights li + li { margin-top: 10px; }
+  .semester-highlights li::marker { color: var(--wm-gold-dark); }
+
+  @media (min-width: 901px) and (max-width: 1000px) {
+    .photo-group {
+      --gallery-caption-size: 0.75rem;
+    }
+
+    .activity-photo figcaption {
+      column-gap: 4px;
+    }
+  }
+
+  @media (min-width: 1001px) and (max-width: 1100px) {
+    .photo-group {
+      --gallery-caption-size: 0.8125rem;
+    }
+
+    .activity-photo figcaption {
+      column-gap: 6px;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .photo-group {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+    }
+
+    .activity-photo-lead {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+
+    .activity-photo-lead .activity-photo-media {
+      flex: none;
+      aspect-ratio: 13 / 10;
+    }
+
+    .presentations-intro {
+      grid-column: 1 / -1;
+      gap: 12px;
+      padding: 0;
+    }
+
+    .semester-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 28px;
+    }
+
+    .semester-highlights li + li { margin-top: 0; }
+  }
+
+  @media (max-width: 540px) {
+    .milestone-five {
+      padding-left: 2.25rem;
+      padding-bottom: 2rem;
+    }
+
+    .milestone-five-marker span {
+      display: none;
+    }
+
+    .milestone-five-photos {
+      margin-top: 24px;
+    }
+
+    .photo-group-hands-on {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .activity-photo-lead {
+      grid-column: auto;
+    }
+
+    .photo-group-presentations {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .photo-group-presentations .activity-photo-media { max-height: none; }
+    .semester-highlights { display: block; }
+    .semester-highlights li + li { margin-top: 8px; }
+  }
+</style>
