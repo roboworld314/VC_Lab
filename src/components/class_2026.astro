@@ -712,7 +712,7 @@ const milestoneTwoPhotos = [
   .milestone-two-heading > .milestone-two-text {
     max-width: none;
     margin: 0;
-    font-size: clamp(1rem, 1.15vw, 1.25rem);
+    font-size: clamp(1rem, calc(1.25vw + 0.125rem), 1.125rem);
     line-height: 1.7;
   }
 
@@ -725,7 +725,7 @@ const milestoneTwoPhotos = [
     padding-left: 14px;
     border-left: 3px solid var(--wm-gold);
     color: var(--ink);
-    font-size: 1rem;
+    font-size: clamp(1rem, calc(1.25vw + 0.125rem), 1.125rem);
     line-height: 1.5;
   }
 
