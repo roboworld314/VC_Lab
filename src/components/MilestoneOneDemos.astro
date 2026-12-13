@@ -1,0 +1,169 @@
+---
+import StudentVideoDemo from './StudentVideoDemo.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<div class="milestone-one-demos">
+  <StudentVideoDemo
+    id="m1-video-01"
+    number={1}
+    title="Robot as a Participant (Collision Data Source) — Learning from collisions the robot experiences"
+    src={`${base}/videos/Sunny_Collision_Highlights_Short_42s_BEV_Aligned.mp4`}
+    layout="wide-media"
+    naturalAspect
+  >
+    <Fragment slot="title">
+      <span class="demo-title-lead">Robot as a <strong class="demo-title-role">Participant</strong></span>{' '}
+      <span class="demo-title-context">(Collision Data Source)</span>
+      {' — '}<em class="demo-title-tagline">Learning from collisions the robot experiences</em>
+    </Fragment>
+    <p class="demo-question">
+      <strong>Q: What can a robot learn from its own collisions?</strong>
+    </p>
+    <p class="m1-description-copy">
+      Students <strong>experiment with a range of collision scenarios</strong>,
+      including collisions with a leading vehicle, a roadside curb, and a building.
+    </p>
+    <p class="m1-description-copy">
+      They explore how multi-camera recordings and
+      vehicle states can be transformed into <strong class="m1-key-concept">structured data</strong> to investigate
+      collision events and their potential causes.
+    </p>
+  </StudentVideoDemo>
+
+  <StudentVideoDemo
+    id="m1-video-02"
+    number={2}
+    title="Robot as an Observer (Traffic Data Source) — Learning from collisions the robot only observes"
+    src={`${base}/videos/Rainy_Traffic_Observation_Highlights_BEV_Aligned.mp4`}
+    layout="wide-media"
+    naturalAspect
+  >
+    <Fragment slot="title">
+      Robot as an <strong class="demo-title-role">Observer</strong>{' '}
+      <span class="demo-title-context">(Traffic Data Source)</span>
+      {' — '}<em class="demo-title-tagline">Learning from collisions the robot only observes</em>
+    </Fragment>
+    <p class="demo-question">
+      <strong>Q: Can a robot observe collisions without being involved?</strong>
+    </p>
+    <p class="m1-description-copy">
+      Students <strong>design and explore challenging traffic scenarios</strong>,
+      such as a dense, rainy environment where the robot observes surrounding
+      collisions without being involved.
+    </p>
+    <p class="m1-description-copy">
+      Using multi-camera views and spatial annotations, they examine how the
+      robot can serve as a <strong class="m1-key-concept">mobile sensing platform</strong> for traffic monitoring and
+      smart city applications.
+    </p>
+  </StudentVideoDemo>
+</div>
+
+<script>
+  function initializeMilestoneOneLeading() {
+    document.querySelectorAll<HTMLElement>(
+      '.milestone-one-demos [data-student-demo]:not([data-leading-ready])'
+    ).forEach((demo) => {
+      const description = demo.querySelector<HTMLElement>('.demo-description');
+      const video = demo.querySelector<HTMLVideoElement>('video');
+      if (!description || !video) return;
+      demo.dataset.leadingReady = 'true';
+      const paragraphs = Array.from(description.querySelectorAll<HTMLElement>(':scope > p'));
+      let pendingFrame = 0;
+
+      const fitLeading = () => {
+        if (!window.matchMedia('(min-width: 901px)').matches) {
+          description.style.removeProperty('--m1-fitted-leading');
+          return;
+        }
+
+        // Follow the video's visible bottom, including its existing upward offset.
+        const availableHeight = video.getBoundingClientRect().bottom - description.getBoundingClientRect().top;
+        const styles = getComputedStyle(description);
+        const currentLeading = Number.parseFloat(styles.lineHeight);
+        if (availableHeight <= 0 || !currentLeading) return;
+
+        // Line wrapping depends on the unchanged font size and column width.
+        const lineCount = paragraphs.reduce((count, paragraph) =>
+          count + Math.round(paragraph.getBoundingClientRect().height / currentLeading), 0);
+        if (!lineCount) return;
+        const paragraphGaps = (Number.parseFloat(styles.rowGap) || 0) * (paragraphs.length - 1);
+        // Leave a subpixel allowance so rounding cannot make the text column taller.
+        const leading = (availableHeight - paragraphGaps - 0.25) / lineCount;
+        description.style.setProperty('--m1-fitted-leading', `${leading}px`);
+      };
+
+      const scheduleFit = () => {
+        cancelAnimationFrame(pendingFrame);
+        pendingFrame = requestAnimationFrame(fitLeading);
+      };
+      new ResizeObserver(scheduleFit).observe(video);
+      video.addEventListener('loadedmetadata', scheduleFit);
+      window.addEventListener('resize', scheduleFit);
+      void document.fonts.ready.then(scheduleFit);
+      scheduleFit();
+    });
+  }
+
+  initializeMilestoneOneLeading();
+  document.addEventListener('astro:page-load', initializeMilestoneOneLeading);
+</script>
+
+<style>
+  .milestone-one-demos {
+    display: grid;
+    gap: 12px;
+    margin-top: 24px;
+    container-type: inline-size;
+  }
+  .demo-title-lead { font-weight: 700; }
+  .demo-title-role {
+    font-weight: 800;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.14em;
+  }
+  .demo-title-context { font-weight: 500; }
+  .demo-title-tagline { font-size: 0.9em; font-weight: 500; }
+  .demo-question strong { color: var(--wm-green); font-weight: 700; }
+  .m1-description-copy { font-size: clamp(1rem, 1.15vw, 1.25rem); }
+  .m1-description-copy strong { color: inherit; font-weight: 700; }
+  .m1-description-copy .m1-key-concept { color: var(--wm-green); }
+  /* Preserve the previous 1920 × 846 display frame for both replacement videos. */
+  .milestone-one-demos :global(#m1-video-01 .demo-media),
+  .milestone-one-demos :global(#m1-video-02 .demo-media) { aspect-ratio: 1920 / 846; }
+  .milestone-one-demos :global(#m1-video-01 video),
+  .milestone-one-demos :global(#m1-video-02 video) { height: 100%; }
+  @media (min-width: 901px) {
+    .milestone-one-demos :global(#m1-video-01 .demo-media),
+    .milestone-one-demos :global(#m1-video-02 .demo-media) {
+      transform: translateY(-10px);
+    }
+    .milestone-one-demos :global(.demo-description) {
+      align-self: stretch;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: clamp(13.5px, calc(1.3333cqi + 3px), 17.5px);
+      line-height: var(--m1-fitted-leading, clamp(18px, calc(2.6667cqi - 3.2px), 26.25px));
+    }
+    .milestone-one-demos :global(.demo-description > p) {
+      flex-shrink: 0;
+      margin: 0;
+    }
+  }
+  @media (max-width: 900px) {
+    .milestone-one-demos :global(.demo-description) {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+  }
+  .milestone-one-demos :global(.student-demo ~ .student-demo) {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+</style>

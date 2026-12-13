@@ -2,6 +2,7 @@
 import MilestoneThree from './MilestoneThree.astro';
 import MilestoneFour from './MilestoneFour.astro';
 import MilestoneFive from './MilestoneFive.astro';
+import MilestoneOneDemos from './MilestoneOneDemos.astro';
 
 const driveImage = (fileId) =>
   `https://drive.google.com/thumbnail?id=${fileId}&sz=w1600`;
@@ -81,16 +82,35 @@ const milestoneTwoPhotos = [
     <div>
       <p class="section-kicker">Milestone 01</p>
 
-      <h2>Design of a Smart City Scenario in CARLA Simulator</h2>
+      <h2>Designing Virtual Smart Cities for Intelligent Robots</h2>
 
-      <p>
-        Students use a preconfigured CARLA simulator to create or modify a
-        city scenario by setting routes, traffic, vehicles, pedestrians,
-        obstacles, roadside conditions, and weather. Teams may introduce
-        challenging situations such as congestion, blocked routes,
-        near-conflicts, or simulated collisions to observe
-        autonomous-vehicle responses.
-      </p>
+      <div class="milestone-one-intro" data-workstation-intro>
+        <p>
+          From quiet city streets to challenging urban traffic, students use CARLA to
+          <strong>design and explore their own virtual worlds</strong>. At dedicated
+          simulation workstations equipped with steering wheels and pedals, students
+          take control of virtual robotic vehicles, experiment with city maps,
+          traffic density, pedestrian behavior, and weather, and discover how to
+          <strong>turn simulated events into meaningful data</strong>.
+        </p>
+        <figure class="milestone-workstation-photo">
+          <a
+            href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/workstation.jpg`}
+            target="_blank"
+            rel="noopener"
+            aria-label="View full-size simulation workstation photo"
+          >
+            <img
+              src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/workstation.jpg`}
+              alt="Simulation workstation with a steering wheel, pedals, and multiple displays"
+              width="1256"
+              height="1233"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </figure>
+      </div>
     </div>
   </div>
 
@@ -119,10 +139,13 @@ const milestoneTwoPhotos = [
     }
   </div>
 
+  <MilestoneOneDemos />
+
   <p class="milestone-outcome">
-    <strong>Outcome:</strong> Each team presents its customized
-    smart-city simulation, showing the scenario, vehicle behavior,
-    initial prediction, and observed results.
+    <strong>Outcome:</strong> Each team showcases its self-designed simulation
+    scenarios, using multi-camera recordings and vehicle data to test its
+    predictions, explain its discoveries, and identify new
+    questions to explore.
   </p>
 </section>
 
@@ -439,6 +462,41 @@ const milestoneTwoPhotos = [
   document.addEventListener('astro:page-load', initializeMilestoneTwoVideo);
 </script>
 
+<script>
+  function initializeMilestoneOneWorkstation() {
+    document.querySelectorAll<HTMLElement>(
+      '[data-workstation-intro]:not([data-workstation-ready])'
+    ).forEach((intro) => {
+      const description = intro.querySelector<HTMLElement>(':scope > p');
+      const image = intro.querySelector<HTMLImageElement>('img');
+      if (!description || !image) return;
+      intro.dataset.workstationReady = 'true';
+      let pendingFrame = 0;
+      const fitPhoto = () => {
+        if (!window.matchMedia('(min-width: 901px)').matches) {
+          intro.style.removeProperty('--workstation-photo-width');
+          return;
+        }
+        const aspectRatio = image.naturalWidth && image.naturalHeight
+          ? image.naturalWidth / image.naturalHeight : 1256 / 1233;
+        const width = Math.min(description.getBoundingClientRect().height * aspectRatio, 200);
+        intro.style.setProperty('--workstation-photo-width', `${width}px`);
+      };
+      const scheduleFit = () => {
+        cancelAnimationFrame(pendingFrame);
+        pendingFrame = requestAnimationFrame(fitPhoto);
+      };
+      new ResizeObserver(scheduleFit).observe(description);
+      image.addEventListener('load', scheduleFit);
+      window.addEventListener('resize', scheduleFit);
+      void document.fonts.ready.then(scheduleFit);
+      scheduleFit();
+    });
+  }
+  initializeMilestoneOneWorkstation();
+  document.addEventListener('astro:page-load', initializeMilestoneOneWorkstation);
+</script>
+
 <style>
   /* Milestones intro heading */
 
@@ -455,19 +513,50 @@ const milestoneTwoPhotos = [
     line-height: 1.04;
   }
 
-  #milestone-1 .section-heading-row h2 + p {
-    max-width: 52rem;
-    margin: 14px 0 0;
+  #milestone-1 .milestone-one-intro > p {
+    max-width: none;
+    margin: 0;
     line-height: 1.6;
   }
 
   #milestone-1 .section-heading-row {
+    display: block;
     margin-bottom: 20px;
   }
 
+  #milestone-1 .section-heading-row > div {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .milestone-one-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--workstation-photo-width, 100px);
+    align-items: start;
+    gap: 24px;
+    margin-top: 14px;
+  }
+
+  .milestone-workstation-photo {
+    min-width: 0;
+    margin: 0;
+    justify-self: stretch;
+  }
+
+  .milestone-workstation-photo a { display: block; cursor: zoom-in; }
+
+  .milestone-workstation-photo img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
   #milestone-1 .milestone-outcome {
-    max-width: 52rem;
-    margin: 22px 0 0;
+    max-width: none;
+    margin: 8px 0 0;
     padding-left: 14px;
     border-left: 3px solid var(--wm-gold);
     line-height: 1.6;
@@ -869,6 +958,22 @@ const milestoneTwoPhotos = [
   /* Tablet */
 
   @media (max-width: 900px) {
+    .milestone-one-intro {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .milestone-workstation-photo {
+      justify-self: end;
+      width: min(160px, 100%);
+    }
+
+    .milestone-workstation-photo img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+    }
+
     .milestone-two-heading h2 {
       white-space: normal;
     }
