@@ -513,9 +513,14 @@ const milestoneTwoPhotos = [
     line-height: 1.04;
   }
 
+  #milestone-1 {
+    --m1-copy-size: clamp(1rem, calc(1.25vw + 0.125rem), 1.125rem);
+  }
+
   #milestone-1 .milestone-one-intro > p {
     max-width: none;
     margin: 0;
+    font-size: var(--m1-copy-size);
     line-height: 1.6;
   }
 
@@ -559,6 +564,7 @@ const milestoneTwoPhotos = [
     margin: 8px 0 0;
     padding-left: 14px;
     border-left: 3px solid var(--wm-gold);
+    font-size: var(--m1-copy-size);
     line-height: 1.6;
   }
 

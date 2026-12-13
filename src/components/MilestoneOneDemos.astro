@@ -128,7 +128,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   .demo-title-context { font-weight: 500; }
   .demo-title-tagline { font-size: 0.9em; font-weight: 500; }
   .demo-question strong { color: var(--wm-green); font-weight: 700; }
-  .m1-description-copy { font-size: clamp(1rem, 1.15vw, 1.25rem); }
+  .m1-description-copy { font-size: var(--m1-copy-size, 1rem); }
   .m1-description-copy strong { color: inherit; font-weight: 700; }
   .m1-description-copy .m1-key-concept { color: var(--wm-green); }
   /* Preserve the previous 1920 × 846 display frame for both replacement videos. */
@@ -148,7 +148,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      font-size: clamp(13.5px, calc(1.3333cqi + 3px), 17.5px);
+      font-size: var(--m1-copy-size, 1rem);
       line-height: var(--m1-fitted-leading, clamp(18px, calc(2.6667cqi - 3.2px), 26.25px));
     }
     .milestone-one-demos :global(.demo-description > p) {
